@@ -4,7 +4,7 @@
 
 改訂を始めるときは本ディレクトリで起草し、合意後に **docs/** に反映してください。運用とマージ規則は [docs/README.md](../docs/README.md) および [docs/governance/documentation_governance.md](../docs/governance/documentation_governance.md) です。完了イニシアチブは [docs/archive/](../docs/archive/) に freeze します。
 
-## 正本へのリンク (仕様本文)
+## 正本へのリンク (仕様本文) `{@docs_mod_readme:s-h001}`
 
 | ファイル | 内容 |
 | --- | --- |

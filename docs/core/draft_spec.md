@@ -6,22 +6,22 @@
 
 本ドキュメントは、人が採用する前の **下書き候補** について、依頼文の組立と返却文の分解を定義します。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@draft_spec:s-h001}`
 
 プラグインがコネクタに1回送る依頼文を安定して作り、返ってきた文を文書に書かない候補に分けます。
 
-## 責務
+## 責務 `{@draft_spec:s-h002}`
 
 * 依頼の種類ごとの依頼文を組み立てること。
 * 返却文を、依頼件数を上限とする候補に分けること。
 
-## 非責務
+## 非責務 `{@draft_spec:s-h003}`
 
 * モデル HTTP、コネクタ、API キー
 * 候補をイベントメタに書くこと
 * 企画上の目的をモデルに書かせること
 
-## 依頼の種類
+## 依頼の種類 `{@draft_spec:s-h004}`
 
 | 種類 (kind) | 件数 (`requested_count`) | 中身 |
 | --- | --- | --- |
@@ -42,19 +42,19 @@ focus の検証 (`prompt` / `choices`):
 * `prompt` は、範囲内なら、どの答え方でもよい
 * `survey` では、`focus_index` は不要 (あっても無視)
 
-## 依頼文に含める規則 (`survey`)
+## 依頼文に含める規則 (`survey`) `{@draft_spec:s-survey}`
 
 * `single` / `multiple` / `rating` を先にし、自由記述 (`short` または `long`) は最後に多くて1件、と書く。
 * 回答者を特定する問いと、必須の自由記述は依頼しない。
 * 候補の `required` と `identifies_respondent` は偽、`purpose` は空である。
 
-## 候補の形
+## 候補の形 `{@draft_spec:s-h006}`
 
 * kind `survey` / `prompt` の候補は、文書の Question と同じ **Zoom 非依存** の形です ([document_spec.md](./document_spec.md))。
 * kind `choices` の候補は **断片** です。主に `{ "choices": [...] }` であり、他フィールドは省略してよい (下記)。
 * Zoom の `type` や `rating_min_value` などは載せません。人が採用したあと `evaluate` に渡せるようにします。
 
-### 共通 (kind が `survey` または `prompt`)
+### 共通 (kind が `survey` または `prompt`) `{@draft_spec:s-kind-survey-prompt}`
 
 | フィールド | 値 |
 | --- | --- |
@@ -64,7 +64,7 @@ focus の検証 (`prompt` / `choices`):
 | `identifies_respondent` | 常に `false` |
 | `purpose` | 常に `""` |
 
-### 答え方ごと
+### 答え方ごと `{@draft_spec:s-h008}`
 
 | answer_kind | choices | score_min / score_max | label_low / label_high |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ focus の検証 (`prompt` / `choices`):
 * kind が `choices` の場合は、候補は `choices` (短いラベルの列) を主とし、他フィールドは省略してよい。プラグインが開いている設問にマージする。
 * 形を満たさない候補は、捨てる。すべて捨てた場合は、候補列は空である。
 
-### kind が `prompt`
+### kind が `prompt` `{@draft_spec:s-kind-prompt}`
 
 開いている設問 (`focus_index`) の書き換えです。返却から得るのは主に新しい `prompt` です。**引き継ぎは `parse_draft_response` が `$context['document']` と `$context['focus_index']` を見て行います** (プラグインはマージしない)。
 
@@ -89,7 +89,7 @@ focus の検証 (`prompt` / `choices`):
 
 `required` は `false`、`identifies_respondent` は `false`、`purpose` は `""` にリセットします (下書き共通)。引き継ぎ後も「候補の形」を満たさなければ捨てます。
 
-## 渡してよい文脈
+## 渡してよい文脈 `{@draft_spec:s-h010}`
 
 * イベントの題名
 * 各設問の答え方
@@ -101,7 +101,7 @@ focus の検証 (`prompt` / `choices`):
 * 登壇者のメール
 * 申込者の情報
 
-## 分解規則
+## 分解規則 `{@draft_spec:s-h011}`
 
 * 切り詰め上限は `$context['requested_count']` (直前の `build_draft_prompt` の戻り) である。
 * 返ってきた件数がそれより多い場合は、その件数だけ残す。
@@ -109,7 +109,7 @@ focus の検証 (`prompt` / `choices`):
 * 分けられない場合、または `requested_count` が1未満の場合は、候補は空である。プラグインは文書を変えない。
 * 候補のままでは `ready` にならない。採用後に [validation_spec.md](./validation_spec.md) / [advice_spec.md](./advice_spec.md) を通す。
 
-## 依頼文の形 (方針)
+## 依頼文の形 (方針) `{@draft_spec:s-h012}`
 
 * 自然言語の指示文である。モデル固有の JSON schema 強制は、初版の必須としない。
 * **初版は、返却文の厳密なテンプレートを定めない** (非目標)。分解の合格条件は「候補の形を満たすものだけ残す。満たさない・分けられない場合は候補空」である。
@@ -117,7 +117,7 @@ focus の検証 (`prompt` / `choices`):
 
 詳細なプロンプト文言のテンプレートは、実装時に `Draft` モジュールに置き、本仕様の規則に従います。文言の変更は、分解のテストを同時に更新します。
 
-## 関連
+## 関連 `{@draft_spec:s-h013}`
 
 * 文書の Question: [document_spec.md](./document_spec.md)
 * 契約 (DTO 例): [../contracts/data_contract_spec.md](../contracts/data_contract_spec.md)

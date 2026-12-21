@@ -4,7 +4,7 @@
 
 ルート [README.md](../README.md) はプロジェクト概要と最短リンクです。
 
-## 起草用ディレクトリ (`docs_mod/`)
+## 起草用ディレクトリ (`docs_mod/`) `{@readme:s-docsmod}`
 
 改訂案と、進行中イニシアチブの証跡三点は [../docs_mod/README.md](../docs_mod/README.md) のとおり `docs_mod/` で起草します。
 
@@ -15,6 +15,6 @@
 
 完了したイニシアチブの凍結は [archive/README.md](./archive/README.md) です。
 
-## 改訂履歴
+## 改訂履歴 `{@readme:s-h002}`
 
 * 2026-10-11追記: `docs_mod/` に残っていた起草用 README の運用説明を本ファイルに集約。横断ドキュメント監査の確定内容は各仕様の改訂履歴および [archive/mod-docs-cross-alignment/](./archive/mod-docs-cross-alignment/) を参照。

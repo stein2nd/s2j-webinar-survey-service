@@ -6,17 +6,17 @@
 
 本ドキュメントでは、本プロジェクトを **Composer パッケージとして実装するための指針** を定義します。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@architecture:s-h001}`
 
 設問の検査・助言・下書き分解を、WordPress と Zoom とモデル HTTP から切り離し、PHPUnit だけで回帰できるようにします。
 
-## 設計方針 (規約)
+## 設計方針 (規約) `{@architecture:s-h002}`
 
 * FOP + Clean Coding を基本とします。Clean Architecture の定型分割は採用しない。
 * コアは、純粋関数と不変レコードに閉じる。
 * 表示文、HTTP、永続化は、ライブラリの外である。
 
-## レイヤー構成
+## レイヤー構成 `{@architecture:s-h003}`
 
 | 層 | 責務 | 非責務 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ flowchart TD
   W["S2J Webinar Service"] -.->|"マッピングと HTTP 材料"| V
 ```
 
-## フォルダー構成 (想定)
+## フォルダー構成 (想定) `{@architecture:s-h004}`
 
 ```plaintext
 s2j-webinar-survey-service/
@@ -63,7 +63,7 @@ s2j-webinar-survey-service/
 
 **公開面は名前空間の関数の3つだけ** です (`evaluate` / `build_draft_prompt` / `parse_draft_response`)。`composer.json` の **`autoload.files`** で載せます。正本は [php_api_spec.md](./interfaces/php_api_spec.md) です。`Core\*.php` は PSR-4の内部実装であり、呼び出し側は直接使いません。Singleton やサービスロケータは使いません。
 
-## 技術スタック
+## 技術スタック `{@architecture:s-h005}`
 
 | 項目 | 方針 |
 | --- | --- |
@@ -74,7 +74,7 @@ s2j-webinar-survey-service/
 | ドキュメント lint | `@s2j/docs-linter` / `npm run lint:docs` |
 | 配布 | Packagist (`s2j/webinar-survey-service`) |
 
-## プラグインとの境界
+## プラグインとの境界 `{@architecture:s-h006}`
 
 | 置き場 | 中身 |
 | --- | --- |
@@ -82,7 +82,7 @@ s2j-webinar-survey-service/
 | S2J Webinar Survey | 編集、保存、助言のメッセージ表示 (i18n)、コネクタ、上限のサイト設定 |
 | S2J Webinar / webinar-service | Zoom 添付 HTTP と設問型マッピング |
 
-## 関連ドキュメント
+## 関連ドキュメント `{@architecture:s-h007}`
 
 * 原則: [principles.md](./principles.md)
 * 公開面: [interfaces/php_api_spec.md](./interfaces/php_api_spec.md)

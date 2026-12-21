@@ -4,14 +4,14 @@
 
 規則の正本は [../governance/documentation_governance.md](../governance/documentation_governance.md) の「イニシアチブ証跡 (archive)」です。
 
-## 命名
+## 命名 `{@readme:s-h001}`
 
 * 実装: `impl-<slug>/`
 * 改修: `mod-<slug>/`
 
 各フォルダーには `modification.md` / `status.md` / `test-results.md` の三点を置きます。
 
-## 索引
+## 索引 `{@readme:s-h002}`
 
 | 日付 | フォルダー | 種別 | 一言 | 備考 |
 | --- | --- | --- | --- | --- |
