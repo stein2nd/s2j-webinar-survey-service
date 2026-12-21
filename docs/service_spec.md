@@ -4,7 +4,7 @@
 
 実装向けに分割した仕様の起点は [specs.md](./specs.md) です。構成は [S2J Similarity Service の docs/](https://github.com/stein2nd/s2j-similarity-service/tree/main/docs) に倣い、本ライブラリに必要な層だけを置いています。本書は統合の見取り図です。検査・助言・下書き・文書の **規則の正本は常に `core/`** です。本書の表は要約であり、食い違う場合は `core/` を直し、本書を追随させます。契約は `contracts/`、公開面は `interfaces/` です。次回の大きな改訂案は `docs_mod/` で起草します。
 
-## 概要
+## 概要 `{@service_spec:s-h001}`
 
 本ドキュメントは、S2J Webinar Survey Service の初期設計における、サービス全体の統合の見取り図を定義します。
 
@@ -14,7 +14,7 @@
 
 Zoom にアンケートとして付けるリクエストは、[S2J Webinar Service](https://github.com/stein2nd/s2j-webinar-service) が後で持ちます。本ライブラリはその材料を組み立てません。
 
-## 背景
+## 背景 `{@service_spec:s-h002}`
 
 勤務先では、Zoom Webinar を何度か実施しています。案内のあとにアンケートを置いていますが、回答率がとても低い状態です。
 
@@ -25,7 +25,7 @@ Zoom にアンケートとして付けるリクエストは、[S2J Webinar Servi
 
 設問の良し悪しは、ウェビナー作成リクエストの組立とは別の仕事です。S2J Webinar の中には置きません。
 
-## 目的
+## 目的 `{@service_spec:s-h003}`
 
 運営者が書いたアンケート設問について、下記を返すことです。
 
@@ -36,7 +36,7 @@ Zoom にアンケートとして付けるリクエストは、[S2J Webinar Servi
 
 初版の到達点は、検査と助言、および下書きの依頼文の組立と返却文の分解です。Zoom の画面に出ているアンケートの複製や、回答の取り込みはしません。
 
-## 非目標 (初版)
+## 非目標 (初版) `{@service_spec:s-h004}`
 
 * モデルを呼ぶこと。コネクタ、API キー、HTTP はプラグインが持つ。
 * 下書きを、人が採用する前に文書に書くこと。
@@ -49,7 +49,7 @@ Zoom にアンケートとして付けるリクエストは、[S2J Webinar Servi
 * WordPress、GatherPress、Zoom の型を知ること。
 * WordPress.org への掲載。
 
-## Composer ライブラリの理由
+## Composer ライブラリの理由 `{@service_spec:s-composer}`
 
 見た目は WordPress のイベント編集画面ですが、層は下記に分かれます。
 
@@ -60,7 +60,7 @@ Zoom にアンケートとして付けるリクエストは、[S2J Webinar Servi
 
 プラグイン一本に判断を置くと、設問の組み合わせをユニットテストするたびに WordPress が必要になります。
 
-## 本ライブラリの責務
+## 本ライブラリの責務 `{@service_spec:s-h006}`
 
 入力は、設問の文書と、設問総数の上限です。出力は、同じ文書に状態を足したものと、助言コードの列と、不足コードの列です。助言の表示文はプラグインが持ちます。下書きの依頼文は、本ライブラリが組み立てます。
 
@@ -71,7 +71,7 @@ Zoom にアンケートとして付けるリクエストは、[S2J Webinar Servi
 | 文書 | 下記の形にそろえて返す。欠落のデフォルト値埋め (表のキーのみ)、空文字 choices 除去、答え方に使わない既知キーの除去を含む。呼び出した順を保つ |
 | 下書き候補 | 依頼文と `requested_count` を返し、返却文を context 付きで候補に分ける。文書には書かない |
 
-## 文書
+## 文書 `{@service_spec:s-h007}`
 
 ```text
 internal_name              空は不足。回答者には出さない
@@ -112,7 +112,7 @@ status                     draft | ready
 | `draft` | 不足がある。S2J Webinar はアンケートとして読まない |
 | `ready` | 不足がない。助言が残っていても `ready` |
 
-## 検査と助言
+## 検査と助言 `{@service_spec:s-h008}`
 
 正本は [core/validation_spec.md](./core/validation_spec.md) と [core/advice_spec.md](./core/advice_spec.md) です。下記は要約です。
 
@@ -144,7 +144,7 @@ status                     draft | ready
 
 文章の誘導と、1つの設問に問いが2つあること (二重の問い) は、初版では判定しません。保存のたびに自動では見ません。誤検知のない機械規則がいまないためです。運営者への周知は、プラグインのパネル冒頭の「大事な指針」が持ちます。あとで足すなら、保存を拒まない助言か、ボタンで頼む一文の見直しに限ります。`ready` は変えません。不足コードにはしません。
 
-## 下書き候補
+## 下書き候補 `{@service_spec:s-h009}`
 
 下書き候補は、人が採用する前の候補です (文書の `status: draft` ではない)。本ライブラリはモデルを呼びません。プラグインが、ボタンを押した際に、組み立てた依頼文をサイトのコネクタに1回送り、返ってきた文を本ライブラリが候補に分けます。
 
@@ -166,7 +166,7 @@ status                     draft | ready
 
 採用された文は、あらためて検査と助言の入力になります。候補のままでは `ready` になりません。
 
-## プラグインの責務 (境界。詳細はプラグイン仕様)
+## プラグインの責務 (境界。詳細はプラグイン仕様) `{@service_spec:s-h010}`
 
 プラグイン仕様の詳細は [S2J Webinar Survey の docs/specs.md](https://github.com/stein2nd/s2j-webinar-survey/blob/main/docs/specs.md) です。ここには境界だけを置きます。
 
@@ -181,7 +181,7 @@ status                     draft | ready
 
 S2J Webinar が無効でも、編集と保存はできます。添付は S2J Webinar の仕事であり、初版の本ライブラリの範囲外です。
 
-## 設計方針
+## 設計方針 `{@service_spec:s-h011}`
 
 本ライブラリは [kis-wordpress エコシステム仕様](https://github.com/stein2nd/kis-wordpress/blob/main/docs_mod/specs.md) と同じく、FOP + Clean Coding を基本とします。Clean Architecture の定型分割は採用しません。
 
@@ -195,7 +195,7 @@ S2J Webinar が無効でも、編集と保存はできます。添付は S2J Web
 
 パッケージ名は `s2j/webinar-survey-service` とします。PHP の名前空間は `S2J\WebinarSurveyService\` とします。ライセンスは GPL-3.0-or-later とします。プラグインも同じです。
 
-## 関連リポジトリ
+## 関連リポジトリ `{@service_spec:s-h012}`
 
 | 名称 | 種別 | 役割 |
 | --- | --- | --- |
@@ -208,14 +208,14 @@ S2J Webinar が無効でも、編集と保存はできます。添付は S2J Web
 
 KIS のサイトは、このプラグインのユーザーの一つです。
 
-## 実装順
+## 実装順 `{@service_spec:s-h013}`
 
 1. 仕様を `docs/` に確定する (完了)。
 2. 本 repo でスケルトンと純関数の初版 (PHPUnit、WordPress なし、HTTP なし)。検査、助言、下書きの依頼文と分解を含む。
 3. プラグインが Composer で require し、イベント編集画面の保存と助言表示、ボタンによる下書きをつなぐ。
 4. S2J Webinar Service が `ready` の文書を `PATCH /webinars/{webinarId}/survey` の材料に写す。マッピングは本ライブラリに入れない。
 
-## Zoom へのマッピング (本ライブラリの外)
+## Zoom へのマッピング (本ライブラリの外) `{@service_spec:s-zoom}`
 
 マッピングは [S2J Webinar Service](https://github.com/stein2nd/s2j-webinar-service) だけが持ちます。本ライブラリは Zoom のフィールドを持ちません。投票 (poll) と登録の質問は使いません。回答レポート (`GET /report/webinars/{webinarId}/survey`) は設問の作成・更新ではありません。
 
@@ -248,7 +248,7 @@ enum 全体 (初版では後ろ3つを送らない) は、`single` / `multiple` 
 
 過去のアンケート設問の流用は、非目標のままです。
 
-## 採用した方針
+## 採用した方針 `{@service_spec:s-h015}`
 
 確定時に採用した方針です。
 
@@ -268,7 +268,7 @@ enum 全体 (初版では後ろ3つを送らない) は、`single` / `multiple` 
 * ライセンスは、プラグインとライブラリの両方で GPL-3.0-or-later。
 * パッケージ名は `s2j/webinar-survey-service`。プラグインのスラッグは `s2j-webinar-survey`。
 
-## 改訂履歴
+## 改訂履歴 `{@service_spec:s-h016}`
 
 | 日付 | 内容 |
 | --- | --- |

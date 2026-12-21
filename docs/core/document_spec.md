@@ -6,22 +6,22 @@
 
 本ドキュメントは、検査と助言の入力となる **設問文書** と、その **状態** を定義します。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@document_spec:s-h001}`
 
 呼び出し側が保存し、S2J Webinar が `ready` の場合だけ読める、順序付きの設問一式を一意に表します。
 
-## 責務
+## 責務 `{@document_spec:s-h002}`
 
 * 文書フィールドの意味と必須条件を定義すること。
 * `draft` / `ready` の意味を定義すること。
 
-## 非責務
+## 非責務 `{@document_spec:s-h003}`
 
 * 不足・助言コードの列挙本体 ([validation_spec.md](./validation_spec.md)、[advice_spec.md](./advice_spec.md))
 * Zoom フィールド名へのマッピング
 * イベントメタのキー名 (プラグイン仕様)
 
-## 文書の形
+## 文書の形 `{@document_spec:s-h004}`
 
 ```text
 internal_name              空は不足。回答者には出さない
@@ -41,7 +41,7 @@ status                     draft | ready
 
 入力に `status` があっても、検査結果で上書きします。助言コードは文書に含めません。
 
-## 答え方
+## 答え方 `{@document_spec:s-h005}`
 
 | answer_kind | 意味 | パネルの呼び名 (目安) |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ status                     draft | ready
 * `rating` は、選択肢の列にはしない。`score_*` とラベルを使う。
 * `short` / `long` の文字数は、文書に持たない。
 
-## 状態
+## 状態 `{@document_spec:s-h006}`
 
 文書の `status` はコード値だけを使う。日本語の「下書き」は [draft_spec.md](./draft_spec.md) の **下書き候補** (DraftKind) を指し、文書状態の呼び名にはしない。
 
@@ -64,7 +64,7 @@ status                     draft | ready
 | `draft` | 不足がある。S2J Webinar はアンケートとして読まない |
 | `ready` | 不足がない。助言が残っていても `ready` |
 
-## 正規化方針
+## 正規化方針 `{@document_spec:s-h007}`
 
 `evaluate` (および下書き API が文書を読む場合) は、検査の前に下記を行う。
 
@@ -90,7 +90,7 @@ status                     draft | ready
 * **文字列の trim は不足・助言の判定にだけ使う**。戻り文書の `internal_name` / `prompt` / `purpose` / 選択肢ラベルなどは、入力の文字列を書き換えない (デフォルト埋めと空文字要素の除去、不要キー除去を除く)。
 * その他、既知キーの型が不正で直せない場合は不足にする (例: `rating` の境界が整数でない → `rating_bounds_invalid`。整数は PHP の `is_int` のみ。文字列 `"5"` や `5.0` は coerce しない)。
 
-## 関連
+## 関連 `{@document_spec:s-h008}`
 
 * 不足: [validation_spec.md](./validation_spec.md)
 * 契約: [../contracts/data_contract_spec.md](../contracts/data_contract_spec.md)

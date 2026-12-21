@@ -6,22 +6,22 @@
 
 本ドキュメントは、品質を継続的に保証するための **テスト戦略** を定義します。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@testing:s-h001}`
 
 WordPress も Zoom もモデル API も使わずに、検査・助言・下書き分解の全分岐を固定します。
 
-## 責務
+## 責務 `{@testing:s-h002}`
 
 * 何を、どのレベルでテストするかを正本とすること。
 
-## 非責務
+## 非責務 `{@testing:s-h003}`
 
 * CI YAML の細部 ([engineering/ci.md](./engineering/ci.md))
 * プラグインの e2e
 * 生のカバレッジ HTML を仕様や archive に貼ること (生成物の置き場は下記)
 * イニシアチブ証跡の三点セット ([governance/documentation_governance.md](./governance/documentation_governance.md) の archive 規則)
 
-## テストレベル
+## テストレベル `{@testing:s-h004}`
 
 | レベル | 内容 | 環境 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ WordPress も Zoom もモデル API も使わずに、検査・助言・下書�
 | 契約スナップショット (任意) | 代表的な入出力 JSON | PHPUnit |
 | プラグイン結合 | メタ保存と表示 | プラグイン repo |
 
-## 必須カバレッジ (規則)
+## 必須カバレッジ (規則) `{@testing:s-h005}`
 
 * 不足コードは、各コードについて真になる入力を1件以上
 * 同一設問に複数の不足が付くケース (安定した `deficiencies` の順序)
@@ -47,18 +47,18 @@ WordPress も Zoom もモデル API も使わずに、検査・助言・下書�
 * `rating_bounds_invalid` の境界 (`score_min === score_max` を含む)
 * 2026-10-11追記: 同一設問に複数の不足が付くケース (安定した `deficiencies` の順序)
 
-## 外部依存
+## 外部依存 `{@testing:s-h006}`
 
 * モデル応答は、文字列フィクスチャで与える。ライブ呼び出しは、しない。
 * 時刻・乱数に依存するテストは、書かない。
 
-## 実行
+## 実行 `{@testing:s-h007}`
 
 ```bash
 composer test
 ```
 
-## 生成物の置き場
+## 生成物の置き場 `{@testing:s-h008}`
 
 PHPUnit などの **機械成果物** はリポジトリにコミットしない。ルートの `/coverage/` に出す (`.gitignore` 済み)。
 
@@ -73,7 +73,7 @@ PHPUnit などの **機械成果物** はリポジトリにコミットしない
 
 人が読む合格証跡 (`test-results.md` 等) は `/coverage/` には置かず、イニシアチブ証跡として [governance/documentation_governance.md](./governance/documentation_governance.md) に従う。
 
-## 関連
+## 関連 `{@testing:s-h009}`
 
 * Core: [core/validation_spec.md](./core/validation_spec.md)、[core/advice_spec.md](./core/advice_spec.md)、[core/draft_spec.md](./core/draft_spec.md)
 * CI: [engineering/ci.md](./engineering/ci.md)

@@ -6,7 +6,7 @@
 
 最終更新: 2026-10-19
 
-## 仕様書 (参照元)
+## 仕様書 (参照元) `{@status:s-h001}`
 
 * [specs.md](./specs.md) — 索引
 * [service_spec.md](./service_spec.md) — 統合見取り図 (要約。規則の正本ではない)
@@ -14,7 +14,7 @@
 * [contracts/data_contract_spec.md](./contracts/data_contract_spec.md) — DTO (SoT)
 * [interfaces/php_api_spec.md](./interfaces/php_api_spec.md) — 公開面
 
-## 機能一覧
+## 機能一覧 `{@status:s-h002}`
 
 **完了条件列:** 100% 到達用チェックリスト (1行 = PHPUnit ケース1件、または CI ステップ1件)。`[x]` = 満たし済み、`[ ]` = 未。正本 spec は各§の見出しリンク。
 
@@ -31,14 +31,14 @@
 | Packagist 公開 | 実装済み | 100 | [§ Packagist](#status-packagist) (5/5) |
 | プラグインからの require | 実装済み | 100 | [§ プラグイン](#status-plugin) (3/3) |
 
-## 100% 完了条件チェックリスト
+## 100% 完了条件チェックリスト `{@status:s100}`
 
-### 仕様分割 {#status-spec-docs}
+### 仕様分割 {#status-spec-docs} `{@status:s-status-spec-docs}`
 
 * [x] CI: `docs-lint` job が `docs/**` 等を lint ([ci.md](./engineering/ci.md))
 * [x] 正本が `docs/`、起草が `docs_mod/` ([governance/documentation_governance.md](./governance/documentation_governance.md))
 
-### Composer スケルトン {#status-composer}
+### Composer スケルトン {#status-composer} `{@status:s-composer-status-composer}`
 
 正本: [php_api_spec.md](./interfaces/php_api_spec.md)
 
@@ -49,7 +49,7 @@
 * [x] Test: `DraftTest::testSurveyMaxQuestionsMissingThrows` — kind `survey` の `max_questions` 必須
 * [x] Test: `DraftTest::testChoicesFocusOnShortThrows` — kind `choices` の focus 制約 (`build` / `parse` 対称)
 
-### 文書正規化 + status {#status-document}
+### 文書正規化 + status {#status-document} `{@status:s-status-status-document}`
 
 正本: [document_spec.md](./core/document_spec.md)
 
@@ -59,7 +59,7 @@
 * [x] Test: `EvaluateTest::testEmptyChoiceElementsAreRemovedForValidation` — 空要素 choice を除去して検査
 * [x] Test: `EvaluateTest::testRatingScoreFieldsStrippedForNonRating` — `rating` 以外の `score_*` 除去
 
-### 検査 (不足コード) {#status-validate}
+### 検査 (不足コード) {#status-validate} `{@status:s-status-validate}`
 
 正本: [validation_spec.md](./core/validation_spec.md)
 
@@ -73,7 +73,7 @@
 * [x] Test: `EvaluateTest::testMultipleDeficienciesOnSameQuestionInStableOrder` — 同一設問・安定順
 * [x] Test: `EvaluateTest::testRatingStringScoreIsInvalid` — 非 `is_int` の score → `rating_bounds_invalid` (0/10で埋めない)
 
-### 助言コード {#status-advice}
+### 助言コード {#status-advice} `{@status:s-status-advice}`
 
 正本: [advice_spec.md](./core/advice_spec.md)
 
@@ -83,7 +83,7 @@
 * [x] Test: `EvaluateTest::testAdviceCodes` — `identity_not_last`
 * [x] Test: `EvaluateTest::testBoolCoercionTrueFromStringOne` — `required_open` (該当設問ごと)
 
-### 下書き依頼・分解 {#status-draft}
+### 下書き依頼・分解 {#status-draft} `{@status:s-status-draft}`
 
 正本: [draft_spec.md](./core/draft_spec.md)
 
@@ -98,7 +98,7 @@
 * [x] Test: `DraftTest::testParseReturnsEmptyWhenRequestedCountBelowOne` — `requested_count` 0で空配列
 * [x] Test: `DraftTest::testUnparseableSurveyReturnsEmptyCandidates` — 分解不能で空 (仕様どおり)
 
-### PHPUnit / PHPStan / PHPCS {#status-quality}
+### PHPUnit / PHPStan / PHPCS {#status-quality} `{@status:s-phpunit-phpstan-phpcs-status-quality}`
 
 正本: [testing.md](./testing.md) / [ci.md](./engineering/ci.md)
 
@@ -109,7 +109,7 @@
 * [x] CI: [.github/workflows/ci.yml](../.github/workflows/ci.yml) — 変更検知 + `php-quality` / `docs-lint` (条件付き) + Required `merge-gate`
 * [x] Local: `composer validate-composer` + `composer verify-dist` ([build_and_release.md](./engineering/build_and_release.md)、`npm run quality`)
 
-### Packagist 公開 {#status-packagist}
+### Packagist 公開 {#status-packagist} `{@status:s-packagist-status-packagist}`
 
 正本: [build_and_release.md](./engineering/build_and_release.md)
 
@@ -119,7 +119,7 @@
 * [x] `composer validate-composer` / `composer verify-dist` (.gitattributes)
 * [x] README — `composer require` / PHP v8.3+ ([README.md](../../README.md))
 
-### プラグインからの require {#status-plugin}
+### プラグインからの require {#status-plugin} `{@status:s-require-status-plugin}`
 
 正本: [S2J Webinar Survey `docs/status.md`](https://github.com/stein2nd/s2j-webinar-survey/blob/main/docs/status.md) (本 repo 外)。プラグイン側の進捗と手動 QA はそちらが正本。
 
@@ -129,7 +129,7 @@
 
 **S2J Webinar Survey 側 (2026-10-19):** プラグイン検証可能項は Local **100%** ([status.md §100%](https://github.com/stein2nd/s2j-webinar-survey/blob/main/docs/status.md#100-完了条件チェックリスト))。`npm run test:quality:local` (unit **6** + integration **9** + `lint:php`)。Survey `ready` → Webinar `attach_survey` / Zoom 添付はプラグイン [§外部結合ゲート E3–E4](https://github.com/stein2nd/s2j-webinar-survey/blob/main/docs/status.md#status-external) (本 Service § の分母外)。
 
-## 補足
+## 補足 `{@status:s-h013}`
 
 * 初版に OpenAPI、REST Adapter、TypeScript SDK は、含めない。
 * Zoom マッピングは、本 repo の実装対象外である。
